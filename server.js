@@ -9,7 +9,21 @@ const { google } = require('googleapis');
 const app = express();
 const PORT = process.env.PORT || 3001;
 
-app.use(cors());
+// -------------------------------------------------------------
+// CONFIGURACIÓN CORS
+// -------------------------------------------------------------
+const corsOptions = {
+  origin: [
+    'https://confirmacion-previa-frontend.vercel.app'
+  ],
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  optionsSuccessStatus: 204
+};
+
+app.use(cors(corsOptions));
+app.options(/.*/, cors(corsOptions));
+
 app.use(express.json());
 
 // -------------------------------------------------------------
